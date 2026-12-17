@@ -1,5 +1,6 @@
-# Keep internal handoff files and private working copies local
-/ATT_Project_Handoff_Context.pdf
+# Only the reviewed, generated team handoff belongs in the shared repository
+*.[pP][dD][fF]
+!/ATT_Project_Handoff_Context.pdf
 /private-handoff/
 
 # Local configuration, credentials and keys
@@ -10,6 +11,10 @@
 .envrc
 .netrc
 .git-credentials
+[cC][lL][iI][eE][nN][tT]_[sS][eE][cC][rR][eE][tT]*.[jJ][sS][oO][nN]
+[tT][oO][kK][eE][nN].[jJ][sS][oO][nN]
+[tT][oO][kK][eE][nN][sS].[jJ][sS][oO][nN]
+*[oO][aA][uU][tT][hH]*[tT][oO][kK][eE][nN]*.[jJ][sS][oO][nN]
 .npmrc
 .pypirc
 .secrets/
@@ -42,6 +47,7 @@ artifacts/
 logs/
 tmp/
 research/results/raw/
+research/feedback/
 
 # Media, sidecars and archives, including mixed-case camera extensions
 *.[jJ][pP][gG]
@@ -95,6 +101,8 @@ research/results/raw/
 *.safetensors
 
 # Per-photo JSON files on case-sensitive filesystems
+*[pP][rR][eE][fF][eE][rR][eE][nN][cC][eE]*.[jJ][sS][oO][nN]
+*[fF][eE][eE][dD][bB][aA][cC][kK]*.[jJ][sS][oO][nN]
 *[mM][aA][nN][iI][fF][eE][sS][tT]*.[jJ][sS][oO][nN]
 *[mM][eE][tT][aA][dD][aA][tT][aA]*.[jJ][sS][oO][nN]
 *[iI][nN][vV][eE][nN][tT][oO][rR][yY]*.[jJ][sS][oO][nN]
@@ -119,7 +127,12 @@ __pycache__/
 htmlcov/
 .tox/
 
-# Web dependencies, builds and test output
+# Desktop bundles, dependencies, builds and test output
+*.app/
+*.exe
+*.msi
+*.dmg
+*.pkg
 node_modules/
 dist/
 build/
