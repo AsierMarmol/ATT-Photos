@@ -1,6 +1,10 @@
-"""Exercise the native development tools on synthetic, in-memory data."""
+"""Exercise the native development tools without using personal data."""
 
+import os
+import subprocess
+import sys
 from datetime import UTC, datetime
+from pathlib import Path
 
 import polars as pl
 from polars.testing import assert_frame_equal
@@ -37,3 +41,21 @@ def test_native_polars_timestamps_and_join() -> None:
         schema={"source": pl.String, "minute": pl.Datetime("us", "UTC"), "count": pl.UInt32},
     )
     assert_frame_equal(actual, expected)
+
+
+def test_repository_check_ignores_personal_git_rules(tmp_path: Path) -> None:
+    """A teammate's global ignore file can hide files that the project tracks."""
+    personal_rules = tmp_path / "global-ignore"
+    personal_rules.write_text(".python-version\n", encoding="utf-8")
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run(
+        [sys.executable, "scripts/check_repository.py"],
+        cwd=root,
+        env={
+            **os.environ,
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "core.excludesFile",
+            "GIT_CONFIG_VALUE_0": personal_rules.as_posix(),
+        },
+        check=True,
+    )

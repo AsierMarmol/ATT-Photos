@@ -66,14 +66,14 @@ SHARED = {
 
 def main() -> int:
     """Validate ignore rules and detect ignored files already in the Git index."""
+    # Keep .gitignore and .git/info/exclude, independent of personal global rules.
+    git = ["git", "-c", f"core.excludesFile={os.devnull}"]
     probes = sorted(PRIVATE | SHARED)
     result = subprocess.run(
         [
-            "git",
+            *git,
             "-c",
             "core.ignoreCase=false",
-            "-c",
-            f"core.excludesFile={os.devnull}",
             "check-ignore",
             "--no-index",
             "--stdin",
@@ -92,7 +92,7 @@ def main() -> int:
         return 1
 
     tracked = subprocess.check_output(
-        ["git", "ls-files", "-z", "--cached", "--ignored", "--exclude-standard"], cwd=ROOT
+        [*git, "ls-files", "-z", "--cached", "--ignored", "--exclude-standard"], cwd=ROOT
     )
     if tracked:
         print("Tracked files match ignore rules. Review the index and local excludes.")

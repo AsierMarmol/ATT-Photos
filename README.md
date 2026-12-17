@@ -27,8 +27,8 @@ Use `uv run` without activating the environment. For an editor, choose `.venv\Sc
 ### What the checks cover
 
 - Ruff checks lint rules and formatting. Run `uv run --locked ruff format scripts tests` to apply formatting to these folders.
-- pytest checks a native Polars join and timestamp grouping using synthetic rows, including a missing time and an exact minute boundary. The test does not establish browser compatibility or a production time window.
-- The [repository check](scripts/check_repository.py) exercises sensitive and shareable paths against Git's ignore rules and flags tracked files that match ignore rules. Review the diff for sensitive content separately.
+- pytest checks a native Polars join and timestamp grouping using synthetic rows, including a missing time and an exact minute boundary. It also checks that a personal Git ignore rule for `.python-version` does not break the repository check. Browser compatibility and production time windows remain open.
+- The [repository check](scripts/check_repository.py) tests sensitive and shareable paths and flags tracked files excluded by `.gitignore` or `.git/info/exclude`. It ignores personal global Git rules. Review the diff for sensitive content separately.
 
 ### Dependency changes
 
