@@ -64,5 +64,6 @@ The initial development lock includes Ruff 0.17.7, pytest 9.2.0 and native Polar
 - `main` holds reviewed releases.
 - `dev` integrates changes before release.
 - Start feature branches from [verified `origin/dev`](docs/project/github-setup.md#start-a-task) and open pull requests back into `dev`. Release pull requests go from `dev` to `main`.
+- Both branches [require a PR](docs/project/github-setup.md#merge-requirements), at least one teammate approval and passing Windows and macOS checks from GitHub Actions.
 
 Keep personal photos, image-derived data, private documents and credentials out of commits, issues and pull requests. Use synthetic fixtures for examples and tests.

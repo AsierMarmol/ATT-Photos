@@ -2,4 +2,4 @@
 
 @AGENTS.md
 
-The shared instructions above govern Claude and Codex equally. If the import is unavailable, open [AGENTS.md](AGENTS.md) directly before acting. Follow its startup, privacy, testing, CHANGELOG.md and handoff steps. Keep policy changes in the shared file.
+If the import is unavailable, read [AGENTS.md](AGENTS.md) before acting. Follow the same startup, privacy, testing, CHANGELOG.md and handoff steps as Codex. For PR reviews, use the shared [merge requirements](docs/project/github-setup.md#merge-requirements). Keep policy changes in the shared instructions.

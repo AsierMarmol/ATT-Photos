@@ -65,4 +65,30 @@ git diff --stat origin/main...origin/dev
 git rev-parse origin/dev
 ```
 
-Confirm the tested commit, target branch, [hosted checks](../../.github/workflows/checks.yml) and [teammate approval](../../CONTRIBUTING.md) before merging. Report local and hosted results separately. Preserve `dev` after release.
+## Merge requirements
+
+The [active GitHub ruleset](https://github.com/AsierMarmol/ATT-Photos/settings/rules/29830804) protects exactly `dev` and `main`. Use a task branch for a PR into `dev` and a separate release PR from `dev` into `main`. Both require review, including documentation changes. Direct pushes, force pushes and branch deletion are blocked. The bypass list is empty.
+
+Before reporting a PR ready, match its base branch and latest commit to the change you reviewed. Check all three results on that PR.
+
+| Requirement | Evidence in GitHub |
+| --- | --- |
+| Teammate approval | At least one teammate with write access, other than the author, has approved this PR. A review request or comment alone is insufficient. |
+| Windows | `verify (windows-latest)` succeeded in GitHub Actions for the current PR revision. |
+| macOS | `verify (macos-latest)` succeeded in GitHub Actions for the current PR revision. |
+
+Both checks must come from GitHub Actions. On the PR's **Checks** tab, find the [Team checks workflow](../../.github/workflows/checks.yml) and report each job separately. A queued job is waiting for a runner. Hold the merge until both jobs succeed. Report missing, cancelled, skipped or failing jobs. Keep local results and previous PRs separate.
+
+Recheck the approval and both jobs after any push. GitHub does not automatically dismiss earlier approvals or require the branch to contain the latest base commit. Ask for renewed review if the diff changed. Resolve conflicts and outstanding change requests before merging.
+
+### Hand off a review
+
+Link the PR and summarize the evidence in one line. If you cannot access GitHub, mark the relevant results unverified.
+
+```text
+PR #<number> into <base> at <SHA> | Approval <state> | Windows <state> | macOS <state>
+```
+
+Name any blocker and the next action. Only an authorized maintainer may merge. Agents need explicit permission even when all checks pass. Preserve `dev` after release.
+
+If a job name, runner label or workflow source changes, coordinate the [required checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging) with the repository owner. Never bypass a rule to clear a blocked PR.

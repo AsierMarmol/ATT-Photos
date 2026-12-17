@@ -2,7 +2,7 @@
 
 # Delivery roadmap and responsibilities
 
-**v0.4 · 2026-12-17** · Four-person ATT team. Work packages are unassigned. Dates and the course deadline remain open.
+**v0.4.2 · 2026-12-17** · Four-person ATT team. Work packages are unassigned. Dates and the course deadline remain open.
 
 The public repository and Python development environment are in place. [ADR 0001](../adr/0001-local-desktop.md) records the local desktop direction. [M0](03_Feasibility_Assessment.md) still needs measured evidence. A smoke test or an isolated probe cannot establish product readiness.
 
@@ -37,7 +37,7 @@ P0 items protect correctness and unblock implementation. P1 items complete the M
 | ID | Priority · milestone | Task | Dependencies | Acceptance evidence |
 | --- | --- | --- | --- | --- |
 | B01 | P0 · M0 | Confirm the target matrix and remaining decision questions. | [01](01_Project_Scope.md), [02](02_Functional_Requirements_and_Acceptance_Criteria.md), [09](09_Decision_and_Risk_Register.md) | S0 lists available hardware and OS versions, test owners when agreed, and evidence needed for open decisions. |
-| B02 | P0 · Setup | Establish the public repository, branch flow and locked development tools. | Owner authorization | PRs #1 and #2 integrated the environment. Verify the shared instructions, Markdown and current PDF from a clean checkout after the desktop update. |
+| B02 | P0 · Setup | Establish the public repository, branch flow and locked development tools. | Owner authorization | PRs #1–#4 integrated the environment and desktop foundations. Verify the handoff in a clean checkout and check the [merge requirements](../project/github-setup.md#merge-requirements) on both branches. |
 | B03 | P0 · M0 | Probe picker and drop access, read-only roots, removable media, cloud placeholders, metadata and byte-preserving export. | B01, B02 | S1 and S4 cover denied access, links escaping the root, no silent downloads, collisions, low disk space, source integrity and sync warnings. |
 | B04 | P0 · M0 | Exercise native Python and Polars, work off the UI thread, test progress and cancellation, and profile candidate desktop packaging. | B01, B02 | S2 and S6 record correct outputs and startup, scan, memory and cancellation results per platform. |
 | B05 | P0 · M0–M2 | Prepare synthetic transformations and a consented or licensed evaluation set. | [04](04_Data_and_Model_Evaluation_Plan.md) | Record provenance, labels, hard negatives and separate development, validation and held-out event families. Keep private data outside Git. |

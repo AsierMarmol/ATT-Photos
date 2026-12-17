@@ -1,13 +1,13 @@
 # ATT Photo Cleaner - shared agent instructions
 
-All contributors and coding agents follow this file. Keep code, communication and documentation in English. Use the same task ID through the branch, tests, log and PR.
+Everyone uses English and the same task ID across the branch, tests, log and PR.
 
 ## Start here
 
-1. Inspect `git status --short --branch`, the diff and open work. Preserve unrelated changes. Follow the [fetch and review procedure](docs/project/github-setup.md). After **every fetch or pull**, run `uv run --locked python scripts/team_context.py` with the last reviewed SHA and planned paths when available. If offline, state that the snapshot may be stale.
-2. Read [README](README.md), the latest relevant [log entries](CHANGELOG.md), [functional criteria](docs/source/02_Functional_Requirements_and_Acceptance_Criteria.md) and [decisions](docs/source/09_Decision_and_Risk_Register.md). Latest explicit owner direction and approved decisions take precedence, then 02, then 01. Escalate unresolved conflicts.
-3. Before editing, summarize what teammates changed, what it affects and what remains. Inspect every overlapping diff, changed contract and related test. Reuse existing work. The brief is an index, never a substitute for checking relevant code.
-4. Pick one [task](docs/source/07_Delivery_Roadmap.md) and name its IDs, affected paths, risks and [acceptance cases](docs/source/10_Validation_and_Acceptance_Plan.md). Read additional chapters on demand. After a long session or context reset, recover the last reviewed SHA, task, decisions, pending changes and next check. Avoid replaying the entire history or reading the PDF alongside its Markdown.
+1. Inspect `git status --short --branch`, diffs and open work. Preserve other changes. After **every fetch or pull**, [run the brief](docs/project/github-setup.md#start-a-task) with `uv run --locked python scripts/team_context.py`. Supply the last reviewed SHA and planned paths when known. Flag stale offline data.
+2. Read [README](README.md), relevant [log entries](CHANGELOG.md), [criteria](docs/source/02_Functional_Requirements_and_Acceptance_Criteria.md) and [decisions](docs/source/09_Decision_and_Risk_Register.md). Latest owner instructions and approved decisions take precedence, then 02, then 01. Escalate unresolved conflicts.
+3. Before editing, inspect overlapping diffs, changed contracts and related tests. Summarize teammates' changes, impact and remaining work. Reuse existing code.
+4. Pick one [task](docs/source/07_Delivery_Roadmap.md). Identify IDs, paths, risks and [acceptance cases](docs/source/10_Validation_and_Acceptance_Plan.md). Read Markdown chapters on demand and use the PDF for layout review. On resuming, recover the reviewed SHA, task, decisions, pending changes and next check from the brief and relevant sources.
 
 ## Product boundaries
 
@@ -19,7 +19,11 @@ All contributors and coding agents follow this file. Keep code, communication an
 
 ## Finish one task
 
-- Follow [CONTRIBUTING.md](CONTRIBUTING.md). Use a short-lived branch from verified `origin/dev`. Keep diffs focused. Do not publish, merge, change remote settings, deploy or spend without authorization. Use synthetic fixtures. Keep personal data, credentials, paths and raw logs private.
+- Follow [CONTRIBUTING.md](CONTRIBUTING.md). Make focused changes on a short-lived branch from verified `origin/dev`. Use synthetic fixtures. Keep personal data, credentials, paths and raw logs private.
 - Test behavior and failure paths. Run the locked checks. Record actual results, skipped platforms, regressions and open decisions. Never claim product readiness from a synthetic experiment.
-- Add a dated entry to CHANGELOG.md for each work item. Update affected sources, tests and decision records. Require explicit approval for accepted ADRs. Follow the [handoff refresh steps](docs/desktop.md#keeping-the-handoff-current). Combine concurrent Markdown changes before rebuilding the PDF.
-- **Every session ends with a summary**, including reviews and interrupted work. Give the task and revision, what changed or stayed unchanged, tests and gaps, open decisions and the next step. Keep it brief. Link the evidence instead of pasting logs. Record partial work as in progress. Read-only reviews need a reply, not a file edit. A teammate reviews before merge.
+- Add a dated entry per work item. Update sources, tests and decision records. Accept ADRs only with explicit approval. Combine concurrent Markdown edits before [rebuilding the PDF](docs/desktop.md#keeping-the-handoff-current).
+- **Every session ends with a summary**, even if interrupted. Include task, revision, progress, evidence, tests, gaps, decisions and next step. For read-only reviews, reply without editing files.
+
+## Before any merge
+
+Task PRs into `dev` and releases from `dev` into `main` [require one teammate approval](docs/project/github-setup.md#merge-requirements) and two successful GitHub Actions jobs, `verify (windows-latest)` and `verify (macos-latest)`. Report the target, head SHA, approval and both results. Stop on missing evidence. Never bypass protection. Get explicit authorization to publish, merge, change remote settings, deploy or spend.

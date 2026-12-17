@@ -1,6 +1,14 @@
 # Project change log
 
-Add one [dated work item](docs/desktop.md#keeping-the-handoff-current) at the top. Update related requirements and decisions before rebuilding the PDF. Preserve earlier entries and credit collaborators through Git history.
+<!-- Add one dated item at the top. Preserve earlier entries and credit collaborators through Git history. Update requirements and decisions before rebuilding the PDF. See docs/desktop.md#keeping-the-handoff-current. -->
+
+## v0.4.2 | 2026-12-17
+
+### 2026-12-17 | B02 / R-08 - Require one teammate approval plus Windows and macOS checks
+
+To prevent unreviewed merges, GitHub enforces [the same rules](docs/project/github-setup.md#merge-requirements) on PRs into `dev` and `main`.
+
+**Checks** Verified ruleset 29830804. [PR #3](https://github.com/AsierMarmol/ATT-Photos/actions/runs/50106693372) and [PR #4](https://github.com/AsierMarmol/ATT-Photos/actions/runs/50110322509) passed both jobs. **Next** Verify all three before each merge.
 
 ## v0.4.1 | 2026-12-17
 
