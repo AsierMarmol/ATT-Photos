@@ -55,7 +55,8 @@ Every work item needs a dated entry in [CHANGELOG.md](CHANGELOG.md). Use the [en
 
 ## Review and integrate
 
-- Use the [issue templates](.github/ISSUE_TEMPLATE/) and [PR template](.github/pull_request_template.md). Open task PRs into `dev`. Open release PRs from `dev` into `main`. Identify the scope, acceptance evidence, changed behavior, privacy impact, actual tests and remaining risks. Include local results. The [PR workflow](.github/workflows/checks.yml) requires a log update and runs checks on Windows and macOS. Confirm actual hosted results before merging.
-- Ask a teammate to review privacy, original-file integrity, failure handling and relevant acceptance criteria. Require at least one teammate approval and passing applicable checks before merging. Escalate unresolved scope or architecture questions to the team.
+- Use the [issue templates](.github/ISSUE_TEMPLATE/) and [PR template](.github/pull_request_template.md). Open task PRs into `dev` and release PRs from `dev` into `main`. Include scope, changed behavior, privacy impact, acceptance evidence, local results and remaining risks.
+- Ask a teammate with write access to review privacy, original-file integrity, failure handling and acceptance criteria. Escalate unresolved scope or architecture questions to the team.
+- Follow the [merge requirements](docs/project/github-setup.md#merge-requirements) on both branches. Verify one teammate approval and successful Windows and macOS jobs in [GitHub Actions](.github/workflows/checks.yml) on this PR. A review request or local test result alone is insufficient.
 - Resolve conflicts on the task branch with the affected contributors. Compare both versions, retain intended changes, rerun checks and request renewed review. Never discard work or force-push to resolve a conflict.
 - The authorized maintainer integrates approved PRs. Agents need explicit authorization for remote operations, merges, changes to repository settings or deployment.

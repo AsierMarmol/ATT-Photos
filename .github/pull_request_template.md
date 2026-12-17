@@ -17,4 +17,11 @@
 - [ ] I checked the diff and attachments for secrets, private media and photo-derived data, including feedback and account identifiers. Any screenshots use synthetic fixtures.
 - [ ] I checked my new dated CHANGELOG.md entry against the PR base with `scripts/check_changelog.py`. It includes task IDs, rationale, tests, gaps and next step.
 - [ ] I updated affected tests, Markdown and decisions and ran `uv run --locked python scripts/build_handoff.py --check`.
-- [ ] I requested review from another teammate.
+
+## Before merging into dev or main
+
+<!-- Check this PR's latest revision on GitHub. Leave pending items unchecked. -->
+
+- [ ] A teammate with write access approved this PR.
+- [ ] GitHub Actions passed `verify (windows-latest)`.
+- [ ] GitHub Actions passed `verify (macos-latest)`.

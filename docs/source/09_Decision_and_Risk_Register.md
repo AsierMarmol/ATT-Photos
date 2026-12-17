@@ -1,6 +1,6 @@
 # Decision and Risk Register
 
-Version 0.4 | 17 December 2026 | Project owner direction and open engineering decisions
+Version 0.4.2 | 17 December 2026 | Project owner direction and open engineering decisions
 
 ## Accepted product direction
 
@@ -51,10 +51,14 @@ Ratings are qualitative estimates of likelihood and impact. Reassess after M0.
 | R-05 Unsupported format or metadata loss | Medium / High | Compare source bytes, embedded fields and exported bytes. Report skipped inputs. |
 | R-06 File loss or partial export | Medium / Critical | Reject source overlap, traversal and unsafe links. Exclusive writes, collision handling and verification before success. |
 | R-07 Data leak or session mix | Medium / Critical | Local-only state outside sync roots, identity isolation, network checks, no analytics or private fixtures in Git. Warn before a potentially synced export and require separate confirmation. |
-| R-08 Scope or agent drift | High / Medium | Reference IDs, owner decisions, PR review and a versioned handoff before sharing. |
+| R-08 Scope or agent drift | High / Medium | Use shared IDs, owner decisions and a versioned handoff. Verify [approval and both hosted checks](../project/github-setup.md#merge-requirements) for each PR. |
 | R-09 Biased validation or overclaiming | Medium / High | Split by event/family, avoid tuning on test, record selection bias and actual workloads. |
 | R-10 Preference inferred without consent or mistaken for quality | Medium / High | Separate explicit opt-in, tie/skip options, no hidden labels, independent evaluation and revocation tests. |
 | R-11 Provider access broader than necessary | Medium / High | No storage scopes during sign-in. Require a separate design, opt-in and threat review before any provider API. |
+
+## Repository controls
+
+**B02 / R-08 · 17 December 2026.** The owner enabled [ruleset 29830804](https://github.com/AsierMarmol/ATT-Photos/settings/rules/29830804) after PRs #3 and #4 merged without recorded approvals. Both `dev` and `main` now require a teammate's approval and Windows and macOS checks. Recheck the [merge requirements](../project/github-setup.md#merge-requirements) after changes to branch targets, job names or review policy.
 
 ## Recordkeeping
 

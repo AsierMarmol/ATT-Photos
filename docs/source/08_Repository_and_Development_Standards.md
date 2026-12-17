@@ -2,7 +2,7 @@
 
 # Repository and development standards
 
-**v0.4 · 2026-12-17** · The team works in the public [ATT-Photos repository](https://github.com/AsierMarmol/ATT-Photos). PRs #1 and #2 established the Python environment. [ADR 0001](../adr/0001-local-desktop.md) sets the desktop direction. GUI, packaging and production dependencies still need M0 evidence.
+**v0.4.2 · 2026-12-17** · The team works in the public [ATT-Photos repository](https://github.com/AsierMarmol/ATT-Photos). PRs #1 and #2 established the Python environment. PRs #3 and #4 integrated the [desktop direction](../adr/0001-local-desktop.md) and shared handoff. GUI, packaging and production dependencies still need M0 evidence.
 
 ## Repository layout
 
@@ -29,7 +29,7 @@ The desktop UI coordinates the workflow. Keep file permissions, account access, 
 
 ## Collaboration
 
-Follow the [shared agent instructions](../../AGENTS.md) and [contribution workflow](../../CONTRIBUTING.md). Use the [GitHub guide](../project/github-setup.md) for branch commands and the release process.
+Follow the [shared agent instructions](../../AGENTS.md) and [contribution workflow](../../CONTRIBUTING.md). Task PRs into `dev` and release PRs from `dev` into `main` have the same [merge requirements](../project/github-setup.md#merge-requirements). Both require one teammate approval and passing Windows and macOS checks from GitHub Actions.
 
 ## Code and dependencies
 
